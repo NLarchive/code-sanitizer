@@ -13,6 +13,10 @@ ten checks again.
 
 Use it as a Python library, a JSON CLI, a loopback REST API, or an MCP server for agents.
 
+![Ten deterministic checks in Code Sanitizer, from UTF-8 input validation to the final JSON report](docs/assets/code-sanitizer-deterministic-checks.png)
+
+[Read what each check does](docs/WORKFLOW.md)
+
 ## Why deterministic first
 
 - **Cheap and predictable.** Valid code, or code that only needs formatting or an outer
