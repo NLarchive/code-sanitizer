@@ -1,0 +1,6 @@
+{
+  "default_card": "Mistral-Large-4",
+  "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "requests_per_minute": 40,
+  "retry_wait_seconds": 60
+}

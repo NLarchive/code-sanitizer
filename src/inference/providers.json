@@ -1,0 +1,7 @@
+{
+  "default_provider": "local",
+  "providers": {
+    "local": "code_sanitizer.inference.local:create_client",
+    "nvidia": "code_sanitizer.inference.nvidia:create_client"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-09-29T14:03:05.616110+00:00",
+  "offline_tests": {
+    "passed": 110,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "duration_seconds": 22.89
+  },
+  "live": {
+    "status": "passed",
+    "workloads_passed": 6,
+    "workloads_total": 6,
+    "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+    "workload_reported_tokens": 3314,
+    "final_smoke_tests_passed": 1,
+    "notes": "Requests sequential; fast path used zero calls. Workload tokens exclude separate smoke tests. Model programs executed only after matching trusted reference ASTs."
+  },
+  "checks": {
+    "ruff": "passed",
+    "pyright": "0 errors, 0 warnings",
+    "compileall": "passed",
+    "wheel_build_and_isolated_install": "passed",
+    "original_comparison_cases": 6,
+    "unchanged_original_source_files": 55
+  },
+  "wheel_sha256": "727f67ab83af42081758802eab654116deb496f8caa4957f45e777c2e37ff13c",
+  "production_scope": "Local preflight library/CLI, authenticated loopback REST and MCP stdio tested. Public deployment, OS resource isolation and general sandbox execution remain out of scope.",
+  "endpoints": {
+    "http": "loopback REST; launch on 8080",
+    "mcp": "stdio",
+    "isolated_process_agent_passed": true,
+    "model_review": {
+      "verdict": "pass",
+      "limitations": [
+        "Scope limited to local transport tests only",
+        "Does not constitute proof of production security or behavioral correctness",
+        "No validation of generated code execution or runtime behavior",
+        "Assessment based strictly on provided observed assertions"
+      ]
+    },
+    "inference_base_url": "http://127.0.0.1:8000/v1",
+    "generation_calls": 4,
+    "reported_tokens": 3137,
+    "evidence": "isolated_endpoint_agent.json",
+    "temporary_servers_stopped": true
+  }
+}

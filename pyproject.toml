@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nlarchive-code-sanitizer"
+version = "0.1.0"
+description = "Deterministic Python preflight: AST, compile and Ruff gates first; bounded LLM repair only when needed. CLI, REST and MCP."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "NLarchive" }]
+keywords = ["python", "ast", "ruff", "static-analysis", "llm", "code-repair", "mcp", "guardrails"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["ruff==0.11.7"]
+
+[project.urls]
+Homepage = "https://github.com/NLarchive/code-sanitizer"
+Source = "https://github.com/NLarchive/code-sanitizer"
+Issues = "https://github.com/NLarchive/code-sanitizer/issues"
+Changelog = "https://github.com/NLarchive/code-sanitizer/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+typecheck = ["mypy>=1.15,<2"]
+test = ["pytest>=8,<10"]
+server = ["fastapi==0.115.12", "uvicorn==0.34.2", "httpx==0.28.1", "pydantic>=2.8,<2.14"]
+mcp = ["mcp==1.9.0", "pydantic>=2.8,<2.14"]
+dev = [
+  "pytest>=8,<10",
+  "mypy>=1.15,<2",
+  "build>=1.2",
+  "fastapi==0.115.12",
+  "uvicorn==0.34.2",
+  "httpx==0.28.1",
+  "mcp==1.9.0",
+  "pydantic>=2.8,<2.14",
+]
+
+[project.scripts]
+code-sanitizer = "code_sanitizer.cli:main"
+
+[tool.setuptools]
+package-dir = { "code_sanitizer" = "src" }
+packages = [
+  "code_sanitizer",
+  "code_sanitizer.deterministic_engine",
+  "code_sanitizer.inference",
+  "code_sanitizer.inference.nvidia",
+  "code_sanitizer.server",
+  "code_sanitizer.workflow",
+]
+
+[tool.setuptools.package-data]
+"code_sanitizer.inference" = ["providers.json"]
+"code_sanitizer.inference.nvidia" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: opt-in sequential local gateway integration"]
+filterwarnings = [
+  # third-party: starlette's TestClient uses an alias anyio deprecated (fixed upstream)
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88

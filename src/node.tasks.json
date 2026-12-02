@@ -1,0 +1,712 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "Package-level work for the public release (child of root task 20).",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ],
+    "owner_type": [
+      "agent",
+      "user",
+      "agent+user"
+    ]
+  },
+  "project": {
+    "name": "code-sanitizer · package hardening",
+    "description": "Package-level work for the public release (child of root task 20).",
+    "start_date": "2026-11-26",
+    "end_date": "2026-11-26",
+    "status": "Completed",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "project_manager": {
+      "name": "NLarchive maintainer",
+      "email": ""
+    },
+    "graph_end": {
+      "mode": "handoff",
+      "summary": "Package is lint/type clean, has no machine-specific defaults or private names, and builds a correct wheel.",
+      "verification_command": "python tools/release_check.py --only lint,types,tests,build",
+      "success_signal": "All tasks Done and the verification command exits 0; then root task 20 is set Done.",
+      "owner": "Claude (agent)"
+    },
+    "closure": {
+      "actual_end_date": "2026-11-26",
+      "delivered_on_time": null,
+      "delivered_on_budget": null,
+      "lessons_learned": [
+        "Verify docs against a clean export, not the working tree: local-only folders hide missing files."
+      ],
+      "sign_off_by": null,
+      "sign_off_date": null
+    }
+  },
+  "workers": [
+    {
+      "name": "NLarchive maintainer",
+      "email": "",
+      "role": "Project Manager",
+      "worker_id": "nlarchive-maintainer",
+      "skills": [
+        "Product decisions",
+        "GitHub publishing",
+        "Hostinger deploy"
+      ],
+      "timezone": "America/Santiago"
+    },
+    {
+      "name": "Claude (agent)",
+      "email": "",
+      "role": "Developer",
+      "worker_id": "claude-agent",
+      "skills": [
+        "Python",
+        "Testing",
+        "Documentation"
+      ],
+      "timezone": "UTC"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "PKG-001",
+      "task_name": "Fix ruff findings and formatting",
+      "description": "F401 unused imports (shutil, tempfile) in .internal/scripts/audit_task_board.py; tests/test_streaming.py not formatted.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.25,
+      "actual_hours": 0,
+      "complexity": "Very Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src",
+      "unit_bindings": {
+        "unit_path": "src",
+        "depends_on_units": []
+      },
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m ruff check src tests scripts",
+          "python -m ruff format --check src tests scripts"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Both commands exit 0.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "ruff --fix removed 2 F401 in .internal/scripts/audit_task_board.py; tests/test_streaming.py formatted. ruff check: All checks passed."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "No ruff errors",
+        "No unformatted file"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 20
+      }
+    },
+    {
+      "task_id": "PKG-002",
+      "task_name": "Fix mypy protocol mismatch in the server service",
+      "description": "server/service.py:48 passes a client whose generate(prompt) lacks max_tokens; mypy reports an incompatible type against the repair client protocol.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/server",
+      "unit_bindings": {
+        "unit_path": "src/server",
+        "depends_on_units": []
+      },
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "src/server/service.py",
+        "src/repair.py"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m mypy src --ignore-missing-imports"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Success: no issues found.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "DeferredClient.generate now matches the Generator protocol (prompt, max_tokens=4096) and forwards max_tokens only when non-default, keeping generate(prompt)-only providers working. mypy: Success: no issues found in 38 source files."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Behaviour unchanged: tests/test_server.py passes"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 20
+      }
+    },
+    {
+      "task_id": "PKG-003",
+      "task_name": "Remove machine-specific default tool paths",
+      "description": "project_context.py defaults CODE_SANITIZER_SPEC_TOOL to <local path>; typecheck.py looks in a repo-relative .local folder. Public default: no tool unless configured (status 'unavailable').",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/deterministic_engine",
+      "unit_bindings": {
+        "unit_path": "src/deterministic_engine",
+        "depends_on_units": []
+      },
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "src/deterministic_engine/project_context.py",
+        "src/deterministic_engine/typecheck.py"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m pytest -q tests/test_project_context.py",
+          "python tools/release_check.py --only hygiene"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Tests pass; no absolute machine path in the package.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "project_context: no default tool path; unset -> status 'unavailable', tool None. New test test_unconfigured_tool_is_unavailable; tests/test_project_context.py 8 passed. typecheck.py fallback is repo-relative, kept."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Unset tool -> 'unavailable', never pass"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 20
+      }
+    },
+    {
+      "task_id": "PKG-004",
+      "task_name": "Neutral wording for the local gateway",
+      "description": "Messages and docstrings say 'the private gateway guard' and 'the original generator' (the maintainer's private gateway/tool). Public wording: 'local OpenAI-compatible gateway' (default http://127.0.0.1:8000/v1, CODE_SANITIZER_LOCAL_URL).",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/inference",
+      "unit_bindings": {
+        "unit_path": "src/inference",
+        "depends_on_units": []
+      },
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "src/inference/local.py"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only hygiene",
+          "python -m pytest -q"
+        ],
+        "expected_outputs": [],
+        "success_signal": "No private product names in package sources; tests pass.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "local.py docstring and retry error now say 'Local gateway'; grep for the private gateway guard/the original generator in src/*.py returns nothing."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Error text still includes the HTTP code and retry delay"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 20
+      }
+    },
+    {
+      "task_id": "PKG-005",
+      "task_name": "Public package metadata",
+      "description": "pyproject: name 'nlarchive-code-sanitizer' (import code_sanitizer, CLI code-sanitizer), MIT license, readme, authors, URLs to NLarchive/code-sanitizer, classifiers, keywords, 'dev' extra (test+typecheck+server+mcp+build).",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "pyproject.toml"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only build"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Wheel builds; METADATA shows License MIT and the project URLs.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "pyproject: nlarchive-code-sanitizer 0.1.0, License-Expression MIT, LICENSE in dist-info, 4 project URLs, classifiers py3.11-3.13, dev extra; setuptools>=77. Wheel (48 files) contains providers.json and nvidia/*.json, not node.tasks.json."
+          },
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "Re-verified by release_check build+install on 3.11/3.12/3.13."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Package data (providers.json, nvidia/*.json) inside the wheel"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 20
+      }
+    },
+    {
+      "task_id": "PKG-006",
+      "task_name": "Rename the live-test switch",
+      "description": "tests/test_live.py uses APP_GEN_LIVE_TEST. Use CODE_SANITIZER_LIVE_TEST and keep the old name as an alias.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.25,
+      "actual_hours": 0,
+      "complexity": "Very Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "tests/test_live.py"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m pytest -q tests/test_live.py"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Skipped by default with reason 'opt-in local inference'.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "tests/test_live.py honours CODE_SANITIZER_LIVE_TEST and legacy APP_GEN_LIVE_TEST; default run: 1 skipped (opt-in local inference)."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Both variables enable the test"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 20
+      }
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "navigation": {
+    "rootModule": "node.tasks.json",
+    "modules": [
+      {
+        "path": "node.tasks.json",
+        "label": "code-sanitizer · package hardening",
+        "name": "code-sanitizer · package hardening",
+        "taskIds": [
+          "PKG-001",
+          "PKG-002",
+          "PKG-003",
+          "PKG-004",
+          "PKG-005",
+          "PKG-006"
+        ]
+      }
+    ],
+    "parent": {
+      "path": "../node.tasks.json",
+      "taskIds": [
+        20
+      ]
+    }
+  }
+}

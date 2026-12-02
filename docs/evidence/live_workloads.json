@@ -1,0 +1,600 @@
+{
+  "timestamp_utc": "2026-09-29T09:32:54.212974+00:00",
+  "cases": [
+    {
+      "name": "missing_colon",
+      "passed": true,
+      "accepted": true,
+      "reference_ast_equal": true,
+      "behavioral_assertions_passed": true,
+      "inference_calls": 1,
+      "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "usage": [
+        {
+          "completion_tokens": 355,
+          "prompt_tokens": 120,
+          "total_tokens": 475,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "duration_ms": 3873.922,
+      "report": {
+        "accepted": true,
+        "code": "def double(x):\n    return x * 2\n",
+        "changed": true,
+        "diagnostics": [],
+        "transformations": [
+          "llm_repair_attempted",
+          "ruff_whitespace"
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "name": "step_01_bound_input__utf8",
+            "status": "passed",
+            "duration_ms": 0.019
+          },
+          {
+            "number": 2,
+            "name": "step_02_unwrap_transport__deterministic",
+            "status": "passed",
+            "duration_ms": 0.006
+          },
+          {
+            "number": 3,
+            "name": "step_03_parse_syntax__ast",
+            "status": "passed",
+            "duration_ms": 52.369
+          },
+          {
+            "number": 4,
+            "name": "step_04_check_context__compile",
+            "status": "passed",
+            "duration_ms": 51.124
+          },
+          {
+            "number": 5,
+            "name": "step_05_collect_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 62.024
+          },
+          {
+            "number": 6,
+            "name": "step_06_fix_whitespace__ruff",
+            "status": "passed",
+            "duration_ms": 62.074
+          },
+          {
+            "number": 7,
+            "name": "step_07_format_source__ruff",
+            "status": "passed",
+            "duration_ms": 61.7
+          },
+          {
+            "number": 8,
+            "name": "step_08_verify_preservation__ast",
+            "status": "passed",
+            "duration_ms": 51.197
+          },
+          {
+            "number": 9,
+            "name": "step_09_recheck_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 60.386
+          },
+          {
+            "number": 10,
+            "name": "step_10_finalize_report__sha256",
+            "status": "passed",
+            "duration_ms": 0.016
+          }
+        ],
+        "duration_ms": 401.004,
+        "input_sha256": "b427f58fa6b0cd1aacbe5e75679c1fbc4fd0df35ceea6a27ea0aa304171cc6ee",
+        "output_sha256": "0adcb531f78a384cb8bbd8939cd48524aab0dcfd4aa17deca3d3eef5598e809e",
+        "inference_calls": 1,
+        "sandbox_required": true,
+        "schema_version": "1.0"
+      }
+    },
+    {
+      "name": "unclosed_parenthesis",
+      "passed": true,
+      "accepted": true,
+      "reference_ast_equal": true,
+      "behavioral_assertions_passed": true,
+      "inference_calls": 1,
+      "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "usage": [
+        {
+          "completion_tokens": 546,
+          "prompt_tokens": 124,
+          "total_tokens": 670,
+          "prompt_tokens_details": {
+            "cached_tokens": 52
+          }
+        }
+      ],
+      "duration_ms": 17443.927,
+      "report": {
+        "accepted": true,
+        "code": "def add(a, b):\n    return a + b\n",
+        "changed": true,
+        "diagnostics": [],
+        "transformations": [
+          "llm_repair_attempted",
+          "ruff_whitespace",
+          "ruff_format"
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "name": "step_01_bound_input__utf8",
+            "status": "passed",
+            "duration_ms": 0.018
+          },
+          {
+            "number": 2,
+            "name": "step_02_unwrap_transport__deterministic",
+            "status": "passed",
+            "duration_ms": 0.006
+          },
+          {
+            "number": 3,
+            "name": "step_03_parse_syntax__ast",
+            "status": "passed",
+            "duration_ms": 50.631
+          },
+          {
+            "number": 4,
+            "name": "step_04_check_context__compile",
+            "status": "passed",
+            "duration_ms": 49.927
+          },
+          {
+            "number": 5,
+            "name": "step_05_collect_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 60.886
+          },
+          {
+            "number": 6,
+            "name": "step_06_fix_whitespace__ruff",
+            "status": "passed",
+            "duration_ms": 60.811
+          },
+          {
+            "number": 7,
+            "name": "step_07_format_source__ruff",
+            "status": "passed",
+            "duration_ms": 59.56
+          },
+          {
+            "number": 8,
+            "name": "step_08_verify_preservation__ast",
+            "status": "passed",
+            "duration_ms": 51.067
+          },
+          {
+            "number": 9,
+            "name": "step_09_recheck_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 61.209
+          },
+          {
+            "number": 10,
+            "name": "step_10_finalize_report__sha256",
+            "status": "passed",
+            "duration_ms": 0.019
+          }
+        ],
+        "duration_ms": 394.22,
+        "input_sha256": "d23d790d55adf39ba275cd2fa9d4038b6ec1030f286459f49815d7cfc3570340",
+        "output_sha256": "ba1a531f581d2e6094e978ed6f7aca7a8d92eeb62c6e7ad73ee692f7f18bc772",
+        "inference_calls": 1,
+        "sandbox_required": true,
+        "schema_version": "1.0"
+      }
+    },
+    {
+      "name": "indentation",
+      "passed": true,
+      "accepted": true,
+      "reference_ast_equal": true,
+      "behavioral_assertions_passed": true,
+      "inference_calls": 1,
+      "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "usage": [
+        {
+          "completion_tokens": 328,
+          "prompt_tokens": 128,
+          "total_tokens": 456,
+          "prompt_tokens_details": {
+            "cached_tokens": 52
+          }
+        }
+      ],
+      "duration_ms": 15726.054,
+      "report": {
+        "accepted": true,
+        "code": "def square(x):\n    return x * x\n",
+        "changed": true,
+        "diagnostics": [],
+        "transformations": [
+          "llm_repair_attempted",
+          "ruff_whitespace"
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "name": "step_01_bound_input__utf8",
+            "status": "passed",
+            "duration_ms": 0.018
+          },
+          {
+            "number": 2,
+            "name": "step_02_unwrap_transport__deterministic",
+            "status": "passed",
+            "duration_ms": 0.006
+          },
+          {
+            "number": 3,
+            "name": "step_03_parse_syntax__ast",
+            "status": "passed",
+            "duration_ms": 53.375
+          },
+          {
+            "number": 4,
+            "name": "step_04_check_context__compile",
+            "status": "passed",
+            "duration_ms": 50.236
+          },
+          {
+            "number": 5,
+            "name": "step_05_collect_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 63.166
+          },
+          {
+            "number": 6,
+            "name": "step_06_fix_whitespace__ruff",
+            "status": "passed",
+            "duration_ms": 62.121
+          },
+          {
+            "number": 7,
+            "name": "step_07_format_source__ruff",
+            "status": "passed",
+            "duration_ms": 62.551
+          },
+          {
+            "number": 8,
+            "name": "step_08_verify_preservation__ast",
+            "status": "passed",
+            "duration_ms": 51.974
+          },
+          {
+            "number": 9,
+            "name": "step_09_recheck_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 59.543
+          },
+          {
+            "number": 10,
+            "name": "step_10_finalize_report__sha256",
+            "status": "passed",
+            "duration_ms": 0.017
+          }
+        ],
+        "duration_ms": 403.099,
+        "input_sha256": "a4710d03674e5962892cdc707062339d64c9fbd656666a4cdca245b0fac23d3b",
+        "output_sha256": "e4406709fbceb3412dc910add4b536fb33490f9c2cc451570246369fc2c95373",
+        "inference_calls": 1,
+        "sandbox_required": true,
+        "schema_version": "1.0"
+      }
+    },
+    {
+      "name": "undefined_name",
+      "passed": true,
+      "accepted": true,
+      "reference_ast_equal": true,
+      "behavioral_assertions_passed": true,
+      "inference_calls": 1,
+      "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "usage": [
+        {
+          "completion_tokens": 267,
+          "prompt_tokens": 122,
+          "total_tokens": 389,
+          "prompt_tokens_details": {
+            "cached_tokens": 52
+          }
+        }
+      ],
+      "duration_ms": 3271.757,
+      "report": {
+        "accepted": true,
+        "code": "def greet(name):\n    return \"Hello \" + name\n",
+        "changed": true,
+        "diagnostics": [],
+        "transformations": [
+          "llm_repair_attempted",
+          "ruff_whitespace"
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "name": "step_01_bound_input__utf8",
+            "status": "passed",
+            "duration_ms": 0.016
+          },
+          {
+            "number": 2,
+            "name": "step_02_unwrap_transport__deterministic",
+            "status": "passed",
+            "duration_ms": 0.004
+          },
+          {
+            "number": 3,
+            "name": "step_03_parse_syntax__ast",
+            "status": "passed",
+            "duration_ms": 54.462
+          },
+          {
+            "number": 4,
+            "name": "step_04_check_context__compile",
+            "status": "passed",
+            "duration_ms": 50.713
+          },
+          {
+            "number": 5,
+            "name": "step_05_collect_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 63.692
+          },
+          {
+            "number": 6,
+            "name": "step_06_fix_whitespace__ruff",
+            "status": "passed",
+            "duration_ms": 60.559
+          },
+          {
+            "number": 7,
+            "name": "step_07_format_source__ruff",
+            "status": "passed",
+            "duration_ms": 62.198
+          },
+          {
+            "number": 8,
+            "name": "step_08_verify_preservation__ast",
+            "status": "passed",
+            "duration_ms": 49.547
+          },
+          {
+            "number": 9,
+            "name": "step_09_recheck_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 60.512
+          },
+          {
+            "number": 10,
+            "name": "step_10_finalize_report__sha256",
+            "status": "passed",
+            "duration_ms": 0.016
+          }
+        ],
+        "duration_ms": 401.803,
+        "input_sha256": "b62d59e2f2050abe68b8df0554ad6bc1f3bd1f6cd36375e0f4da5bf42654da6f",
+        "output_sha256": "75ae30a71d3d58bd5c4aeea242157fe538093dc61107ed9ab0fd9691c7bb95bf",
+        "inference_calls": 1,
+        "sandbox_required": true,
+        "schema_version": "1.0"
+      }
+    },
+    {
+      "name": "list_missing_commas",
+      "passed": true,
+      "accepted": true,
+      "reference_ast_equal": true,
+      "behavioral_assertions_passed": true,
+      "inference_calls": 1,
+      "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "usage": [
+        {
+          "completion_tokens": 447,
+          "prompt_tokens": 130,
+          "total_tokens": 577,
+          "prompt_tokens_details": {
+            "cached_tokens": 52
+          }
+        }
+      ],
+      "duration_ms": 4401.285,
+      "report": {
+        "accepted": true,
+        "code": "def numbers():\n    return [1, 2, 3]\n",
+        "changed": true,
+        "diagnostics": [],
+        "transformations": [
+          "llm_repair_attempted",
+          "ruff_whitespace"
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "name": "step_01_bound_input__utf8",
+            "status": "passed",
+            "duration_ms": 0.017
+          },
+          {
+            "number": 2,
+            "name": "step_02_unwrap_transport__deterministic",
+            "status": "passed",
+            "duration_ms": 0.004
+          },
+          {
+            "number": 3,
+            "name": "step_03_parse_syntax__ast",
+            "status": "passed",
+            "duration_ms": 55.008
+          },
+          {
+            "number": 4,
+            "name": "step_04_check_context__compile",
+            "status": "passed",
+            "duration_ms": 50.013
+          },
+          {
+            "number": 5,
+            "name": "step_05_collect_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 63.345
+          },
+          {
+            "number": 6,
+            "name": "step_06_fix_whitespace__ruff",
+            "status": "passed",
+            "duration_ms": 61.856
+          },
+          {
+            "number": 7,
+            "name": "step_07_format_source__ruff",
+            "status": "passed",
+            "duration_ms": 61.331
+          },
+          {
+            "number": 8,
+            "name": "step_08_verify_preservation__ast",
+            "status": "passed",
+            "duration_ms": 50.165
+          },
+          {
+            "number": 9,
+            "name": "step_09_recheck_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 60.851
+          },
+          {
+            "number": 10,
+            "name": "step_10_finalize_report__sha256",
+            "status": "passed",
+            "duration_ms": 0.015
+          }
+        ],
+        "duration_ms": 402.689,
+        "input_sha256": "e824bd88037730619ca2a32e5cf6ba9ad3e8e441e5f965127930a511cd8bde98",
+        "output_sha256": "727a440d34e16eb92ec456962f726764a5bcd2bb713f7aae73d038b55eeba5cc",
+        "inference_calls": 1,
+        "sandbox_required": true,
+        "schema_version": "1.0"
+      }
+    },
+    {
+      "name": "unused_import",
+      "passed": true,
+      "accepted": true,
+      "reference_ast_equal": true,
+      "behavioral_assertions_passed": true,
+      "inference_calls": 1,
+      "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+      "usage": [
+        {
+          "completion_tokens": 626,
+          "prompt_tokens": 121,
+          "total_tokens": 747,
+          "prompt_tokens_details": {
+            "cached_tokens": 52
+          }
+        }
+      ],
+      "duration_ms": 6198.044,
+      "report": {
+        "accepted": true,
+        "code": "def increment(x):\n    return x + 1\n",
+        "changed": true,
+        "diagnostics": [],
+        "transformations": [
+          "llm_repair_attempted",
+          "ruff_whitespace"
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "name": "step_01_bound_input__utf8",
+            "status": "passed",
+            "duration_ms": 0.017
+          },
+          {
+            "number": 2,
+            "name": "step_02_unwrap_transport__deterministic",
+            "status": "passed",
+            "duration_ms": 0.004
+          },
+          {
+            "number": 3,
+            "name": "step_03_parse_syntax__ast",
+            "status": "passed",
+            "duration_ms": 58.839
+          },
+          {
+            "number": 4,
+            "name": "step_04_check_context__compile",
+            "status": "passed",
+            "duration_ms": 56.43
+          },
+          {
+            "number": 5,
+            "name": "step_05_collect_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 70.227
+          },
+          {
+            "number": 6,
+            "name": "step_06_fix_whitespace__ruff",
+            "status": "passed",
+            "duration_ms": 67.746
+          },
+          {
+            "number": 7,
+            "name": "step_07_format_source__ruff",
+            "status": "passed",
+            "duration_ms": 72.037
+          },
+          {
+            "number": 8,
+            "name": "step_08_verify_preservation__ast",
+            "status": "passed",
+            "duration_ms": 59.182
+          },
+          {
+            "number": 9,
+            "name": "step_09_recheck_diagnostics__ruff",
+            "status": "passed",
+            "duration_ms": 70.307
+          },
+          {
+            "number": 10,
+            "name": "step_10_finalize_report__sha256",
+            "status": "passed",
+            "duration_ms": 0.018
+          }
+        ],
+        "duration_ms": 454.912,
+        "input_sha256": "a345c3dc08130b1a371bc5f9abc24d15cb85737923ea5fbd91f205c7047c5862",
+        "output_sha256": "ef5a27225d03a7d641e088a59b05a7c587901ee4207caf6a5444bf3b61f2fb0a",
+        "inference_calls": 1,
+        "sandbox_required": true,
+        "schema_version": "1.0"
+      }
+    }
+  ],
+  "deterministic_fast_path": {
+    "accepted": true,
+    "inference_calls": 0,
+    "duration_ms": 420.205
+  },
+  "passed": true
+}

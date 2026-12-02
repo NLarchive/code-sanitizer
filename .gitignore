@@ -1,0 +1,45 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.package_check/
+
+# Secrets and local state (never publish)
+.env
+.env.*
+!.env.example
+*.sqlite3
+
+# Generated project map (rebuilt by map_project)
+PROJECT_SPEC.md
+
+# Local-only material
+.local/
+.internal/
+benchmarks/
+
+# Regenerated on every run; only dated snapshots in docs/evidence are published
+release_check.json
+docs/evidence/release_check.json
+docs/evidence/offline_tests.xml
+
+# Coverage / test runners
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.log
+
+# Editors / OS / agents
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

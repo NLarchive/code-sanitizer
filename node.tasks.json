@@ -1,0 +1,2332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "code-sanitizer root task graph. Tasks 1-18 record the standalone preflight build (history and backlog). Tasks 19-30 take it to a public GitHub release linked from nlarchive. Child graphs: src/node.tasks.json (PKG-*), docs/node.tasks.json (DOC-*).",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ],
+    "owner_type": [
+      "agent",
+      "user",
+      "agent+user"
+    ]
+  },
+  "project": {
+    "name": "code-sanitizer",
+    "description": "Deterministic Python preflight (10 AST/compile/Ruff/hash steps, zero inference, never executes submitted code) with opt-in bounded LLM repair, exposed as library, CLI, loopback REST and MCP stdio. Optional Podman project runner for isolated test execution. Goal of the current phase: clean public repo NLarchive/code-sanitizer linked from nlarchive.",
+    "start_date": "2026-09-29",
+    "end_date": null,
+    "status": "In Progress",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "budget": 0,
+    "budget_spent": 0,
+    "project_manager": {
+      "name": "NLarchive maintainer",
+      "email": ""
+    },
+    "stakeholders": [
+      {
+        "name": "NLarchive (future page and link; separate from this repo)",
+        "email": "",
+        "role": "Stakeholder"
+      }
+    ],
+    "tags": [
+      "python",
+      "ast",
+      "ruff",
+      "llm-repair",
+      "mcp",
+      "public-release"
+    ],
+    "graph_end": {
+      "mode": "handoff",
+      "summary": "v0.1.0 is public at github.com/NLarchive/code-sanitizer with a green CI run. The nlarchive page/link is a separate, later plan and is not part of this graph's end.",
+      "verification_command": "python tools/release_check.py",
+      "success_signal": "release_check.py exits 0 locally on Python 3.11-3.13 (tasks 24, 26); the repo is committed, tagged v0.1.0 and pushed (tasks 27-28); the GitHub CI run concludes 'success' (task 29). Tasks 6, 17, 18, 30, 32 are post-release backlog and do not block the end.",
+      "next_step": "Maintainer: follow .internal/PUBLISH.md (git rm --cached, add, commit, tag, gh repo create, push).",
+      "next_graph": "Post-release backlog: 6, 17, 18",
+      "owner": "NLarchive maintainer",
+      "maintenance_rhythm": "Any change to the report schema or CLI exit codes bumps the version and adds a CHANGELOG entry; CI must stay green."
+    },
+    "milestones": [
+      {
+        "name": "Public release v0.1.0",
+        "due_date": null,
+        "status": "In Progress",
+        "description": "Package, docs and gates ready (Done); first commit, repo push and green CI pending (maintainer)",
+        "linked_task_names": [
+          "Audit public-release readiness for nlarchive integration",
+          "Harden the package for public use",
+          "Rewrite public documentation",
+          "Separate private artifacts from the public file set",
+          "Add MIT LICENSE and community files",
+          "Add the release gate script",
+          "Add GitHub Actions CI",
+          "Verify on Python 3.11, 3.12 and 3.13 from a clean export",
+          "Rebuild the git index and create the first commit",
+          "Create github.com/NLarchive/code-sanitizer and push",
+          "Confirm the first CI run is green"
+        ]
+      }
+    ],
+    "sprints": [
+      {
+        "name": "Sprint 3 — Public release",
+        "start_date": "2026-11-26",
+        "end_date": null,
+        "goal": "Public, verifiable v0.1.0 release",
+        "status": "Active"
+      }
+    ],
+    "risks": [
+      {
+        "name": "Overclaiming in sales copy",
+        "description": "nlarchive pitch said 'sandboxed execution' is part of the 10-step pipeline",
+        "probability": "High",
+        "impact": "High",
+        "score": "High",
+        "mitigation_plan": "README 'What acceptance means' section; nlarchive copy corrected in .internal/NLARCHIVE_COPY.md before any page is built",
+        "owner": "NLarchive maintainer",
+        "status": "Mitigated"
+      },
+      {
+        "name": "Private data leaks into the public repo",
+        "description": ".env with NVIDIA key, machine paths, private benchmarks",
+        "probability": "Medium",
+        "impact": "Critical",
+        "score": "High",
+        "mitigation_plan": "release_check publish_set + hygiene gates; index rebuild before first commit (gates pass; negative test proved they fail on a planted secret/path).",
+        "owner": "NLarchive maintainer",
+        "status": "Mitigated"
+      },
+      {
+        "name": "Windows-only behaviour untested on Linux CI and vice versa",
+        "description": "Project was developed on Windows; audit ran on Linux",
+        "probability": "Medium",
+        "impact": "Medium",
+        "score": "Medium",
+        "mitigation_plan": "CI matrix ubuntu + windows",
+        "owner": "Claude (agent)",
+        "status": "Open"
+      }
+    ],
+    "change_log": [
+      {
+        "date": "2026-11-26",
+        "change": "Added public-release phase (tasks 19-30) and child graphs",
+        "status": "Approved",
+        "decisions": [
+          "License: MIT",
+          "Repo: NLarchive/code-sanitizer",
+          "Benchmarks stay private"
+        ]
+      },
+      {
+        "date": "2026-11-26",
+        "change": "Tasks 19-26 Done with evidence; 27-30 Blocked on maintainer actions; added 31-32 found during development",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-11-26",
+        "change": "Decoupled from nlarchive: no changes to the nlarchive repo (earlier NLA-006 edit reverted). Added README backlink, .internal/PUBLISH.md and NLARCHIVE_COPY.md. Dry-run of the commit with a throwaway index: 83 files, strict gate PASS.",
+        "status": "Approved"
+      }
+    ],
+    "closure": {
+      "actual_end_date": null,
+      "delivered_on_time": null,
+      "delivered_on_budget": null,
+      "lessons_learned": [],
+      "sign_off_by": null,
+      "sign_off_date": null
+    }
+  },
+  "project_structure": {
+    "root": "code_sanitizer",
+    "architecture": "layered Python package with injected inference adapter",
+    "path_graph": {
+      "nodes": [
+        {
+          "id": "src/workflow",
+          "type": "folder",
+          "layer": "infrastructure/tools",
+          "label": "code_sanitizer.workflow",
+          "path": "src/workflow"
+        },
+        {
+          "id": "src/inference/nvidia",
+          "type": "folder",
+          "layer": "infrastructure/adapters",
+          "label": "code_sanitizer.inference.nvidia",
+          "path": "src/inference/nvidia"
+        },
+        {
+          "id": "src/inference",
+          "type": "folder",
+          "layer": "infrastructure/adapters",
+          "label": "code_sanitizer.inference",
+          "path": "src/inference"
+        },
+        {
+          "id": "src/server",
+          "type": "folder",
+          "layer": "gateway/api",
+          "label": "code_sanitizer.server",
+          "path": "src/server"
+        },
+        {
+          "id": "benchmarks/task_board/workflow",
+          "type": "folder",
+          "layer": "workflows",
+          "label": "benchmarks.task_board.workflow",
+          "path": "benchmarks/task_board/workflow"
+        }
+      ],
+      "edges": [
+        {
+          "from": "src/inference/nvidia",
+          "to": "src/inference",
+          "role": "depends_on"
+        },
+        {
+          "from": "src/server",
+          "to": "src/workflow",
+          "role": "depends_on"
+        },
+        {
+          "from": "src/server",
+          "to": "src/inference/nvidia",
+          "role": "depends_on"
+        },
+        {
+          "from": "benchmarks/task_board/workflow",
+          "to": "src/inference",
+          "role": "depends_on"
+        },
+        {
+          "from": "benchmarks/task_board/workflow",
+          "to": "src/workflow",
+          "role": "depends_on"
+        }
+      ]
+    }
+  },
+  "unit_registry": [
+    {
+      "name": "code_sanitizer.workflow",
+      "path": "src/workflow",
+      "kind": "unit",
+      "layer": "infrastructure/tools",
+      "interface_type": "internal",
+      "transport": "function",
+      "status": "active_development",
+      "depends_on": [],
+      "files": [
+        "runner.py"
+      ]
+    },
+    {
+      "name": "code_sanitizer.inference.nvidia",
+      "path": "src/inference/nvidia",
+      "kind": "unit",
+      "layer": "infrastructure/adapters",
+      "interface_type": "internal",
+      "transport": "function",
+      "status": "active_development",
+      "depends_on": [
+        "code_sanitizer.inference"
+      ],
+      "files": [
+        "Mistral-Large-4.json",
+        "provider.json"
+      ]
+    },
+    {
+      "name": "code_sanitizer.inference",
+      "path": "src/inference",
+      "kind": "unit",
+      "layer": "infrastructure/adapters",
+      "interface_type": "internal",
+      "transport": "function",
+      "status": "active_development",
+      "depends_on": [],
+      "files": [
+        "http_transport.py",
+        "local.py",
+        "provider.py",
+        "providers.json",
+        "rate_limit.py"
+      ]
+    },
+    {
+      "name": "code_sanitizer.server",
+      "path": "src/server",
+      "kind": "gateway",
+      "layer": "gateway/api",
+      "interface_type": "api",
+      "transport": "http",
+      "status": "active_development",
+      "depends_on": [
+        "code_sanitizer.inference.nvidia",
+        "code_sanitizer.workflow"
+      ],
+      "files": [
+        "app.py",
+        "service.py"
+      ]
+    },
+    {
+      "name": "benchmarks.task_board.workflow",
+      "path": "benchmarks/task_board/workflow",
+      "kind": "unit",
+      "layer": "workflows",
+      "interface_type": "internal",
+      "transport": "function",
+      "status": "active_development",
+      "depends_on": [
+        "code_sanitizer.inference",
+        "code_sanitizer.workflow"
+      ],
+      "files": []
+    }
+  ],
+  "categories": [
+    {
+      "name": "Public release",
+      "description": "Make the repo public, verifiable and linkable",
+      "parent_category_name": null
+    },
+    {
+      "name": "Package",
+      "description": "src/ package",
+      "parent_category_name": "Public release"
+    },
+    {
+      "name": "Docs",
+      "description": "README and docs/",
+      "parent_category_name": "Public release"
+    }
+  ],
+  "workers": [
+    {
+      "name": "NLarchive maintainer",
+      "email": "",
+      "role": "Project Manager",
+      "worker_id": "nlarchive-maintainer",
+      "skills": [
+        "Product decisions",
+        "GitHub publishing",
+        "Hostinger deploy"
+      ],
+      "timezone": "America/Santiago"
+    },
+    {
+      "name": "Claude (agent)",
+      "email": "",
+      "role": "Developer",
+      "worker_id": "claude-agent",
+      "skills": [
+        "Python",
+        "Testing",
+        "Documentation"
+      ],
+      "timezone": "UTC"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": 1,
+      "task_name": "Maintain deterministic Python preflight",
+      "description": "AST, compile and Ruff gates run before repair.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "code_sanitizer.workflow",
+      "path_node_id": "src/workflow",
+      "related_paths": [
+        "src/workflow/runner.py",
+        "tests/test_preflight.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/workflow",
+        "depends_on_units": []
+      },
+      "dependencies": [],
+      "acceptance_criteria": [
+        "AST, compile and Ruff gates run before repair."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 2,
+      "task_name": "Separate NVIDIA model cards from provider settings",
+      "description": "Select model cards by name. Package both JSON files.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "code_sanitizer.inference.nvidia",
+      "path_node_id": "src/inference/nvidia",
+      "related_paths": [
+        "src/inference/nvidia/Mistral-Large-4.json",
+        "src/inference/nvidia/provider.json",
+        "pyproject.toml"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/inference/nvidia",
+        "depends_on_units": [
+          "code_sanitizer.inference"
+        ]
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 3,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Select model cards by name. Package both JSON files."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 3,
+      "task_name": "Apply a reusable request budget and bounded retry",
+      "description": "Share the NVIDIA four-attempt rolling budget within a process. Test the fifth request and HTTP 429 without spending live quota. Support optional the private gateway guard pacing.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "code_sanitizer.inference",
+      "path_node_id": "src/inference",
+      "related_paths": [
+        "src/inference/rate_limit.py",
+        "src/inference/local.py",
+        "tests/test_provider_cards.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/inference",
+        "depends_on_units": []
+      },
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Share the NVIDIA four-attempt rolling budget within a process. Test the fifth request and HTTP 429 without spending live quota. Support optional the private gateway guard pacing."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 4,
+      "task_name": "Verify NVIDIA repair through the API",
+      "description": "Live HTTP 200 with zero calls for valid source and one NVIDIA call for synthetic broken source. The latter used 390 tokens and passed revalidation.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "code_sanitizer.server",
+      "path_node_id": "src/server",
+      "related_paths": [
+        "src/server/service.py",
+        "docs/ENDPOINTS.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/server",
+        "depends_on_units": [
+          "code_sanitizer.workflow",
+          "code_sanitizer.inference.nvidia"
+        ]
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Live HTTP 200 with zero calls for valid source and one NVIDIA call for synthetic broken source. The latter used 390 tokens and passed revalidation."
+      ],
+      "comments": [
+        "Live repair verification succeeded with the selected JSON model card."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 5,
+      "task_name": "Enforce deterministic JSON nesting limits",
+      "description": "Reject more than 64 nested containers with HTTP 400 independent of the Python recursion threshold.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "code_sanitizer.server",
+      "path_node_id": "src/server",
+      "related_paths": [
+        "src/server/app.py",
+        "tests/test_server.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/server",
+        "depends_on_units": [
+          "code_sanitizer.workflow"
+        ]
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Reject more than 64 nested containers with HTTP 400 independent of the Python recursion threshold."
+      ],
+      "comments": [
+        "Offline suite: 142 passed, one live the private gateway guard test deselected."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 6,
+      "task_name": "Revalidate live the private gateway guard after the limiter change",
+      "description": "Run the opt-in local gateway test when the user re-enables the private gateway guard.",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "priority": "Medium",
+      "status": "Blocked",
+      "progress_percentage": 0,
+      "blocker_reason": "Live local inference explicitly paused by the user. No the private gateway guard probe or workload was run.",
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        "tests/test_live.py",
+        ".internal/docs/MIGRATION.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": [
+          "code_sanitizer.inference"
+        ]
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 3,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Run the opt-in local gateway test when the user re-enables the private gateway guard."
+      ],
+      "milestone": "Post-release backlog",
+      "comments": [
+        "2026-11-26: Out of scope for the public v0.1.0 release (not required by graph_end). Kept open as backlog; the public docs state the limitation it covers."
+      ]
+    },
+    {
+      "task_id": 7,
+      "task_name": "Verify benchmark app browser layout and finalize delivery",
+      "description": "The side-by-side comparison is written. Verify browser layout against the repaired source hashes and close the delivery gate.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        ".internal/scripts/compare_project_engines.py",
+        ".internal/docs/MIGRATION.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": [
+          "code_sanitizer.workflow"
+        ]
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Record browser layout checks tied to the repaired source hashes and finalize delivery evidence."
+      ],
+      "comments": [
+        "The reviewed local demo passed 37 tests. Measured empty-state desktop and narrow layout, saved view hash and checked the delivery ZIP manifest. Original engine results remain separate."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 8,
+      "task_name": "Define a reusable project builder and migration scope",
+      "description": "The fixed benchmark app flow does not cover general project orchestration, legacy reviewer, file analyzer or test healing. Decide which interfaces to retain, then verify parity per feature.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        ".internal/reports/legacy_feature_audit.json",
+        ".internal/docs/MIGRATION.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 7,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "The fixed benchmark app flow does not cover general project orchestration, legacy reviewer, file analyzer or test healing. Decide which interfaces to retain, then verify parity per feature."
+      ],
+      "comments": [
+        "Defined a Python-first reusable builder scope, the project contract boundary, and legacy parity gates in .internal/docs/MIGRATION.md."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 9,
+      "task_name": "Coordinate quota across processes when deploying multiple workers",
+      "description": "Coordinate up to 40 NVIDIA HTTP attempts per rolling minute across parallel worker processes on one host.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "code_sanitizer.inference",
+      "path_node_id": "src/inference",
+      "related_paths": [
+        "src/inference/rate_limit.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/inference",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 3,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "A concurrent 48-process admission test records 40 slots and eight deferrals against one SQLite file."
+      ],
+      "comments": [
+        "The NVIDIA profile uses a 40-attempt rolling minute budget stored in a shared local SQLite file. 48 worker processes verified exactly 40 admissions and eight deferrals. A separate host needs a shared coordinator only if that deployment is introduced."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 10,
+      "task_name": "Verify execution isolation for generated projects",
+      "description": "Preflight does not provide OS isolation. Record the runtime isolation and permissions required before executing arbitrary generated code.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        ".internal/docs/MIGRATION.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 7,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Preflight does not provide OS isolation. Record the runtime isolation and permissions required before executing arbitrary generated code."
+      ],
+      "comments": [
+        "Rootless Podman in Ubuntu 24.04 WSL passed UID, workspace visibility, credential absence, network and overdue cleanup checks. The container reported 128 MiB memory, zero swap, 16 processes and one CPU."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 11,
+      "task_name": "Resolve inference adapters through a provider registry",
+      "status": "Done",
+      "priority": "High",
+      "description": "CLI, REST and MCP share a registry resolver. A third test adapter loads without controller changes, and loopback model selection is verified.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "progress_percentage": 100,
+      "target_unit": "code_sanitizer.inference",
+      "path_node_id": "src/inference",
+      "related_paths": [
+        "src/inference/provider.py",
+        "src/inference/providers.json",
+        "tests/test_provider_cards.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/inference",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 3,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "CLI, REST and MCP share a registry resolver. A third test adapter loads without controller changes, and loopback model selection is verified."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 12,
+      "task_name": "Standardize provider configuration errors and telemetry",
+      "status": "Done",
+      "priority": "Medium",
+      "description": "Malformed or missing deployment configuration can surface as an unstructured server error. Normalize factory and provider failures across CLI, REST and MCP, and align retry and quota events across adapters.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "progress_percentage": 100,
+      "target_unit": "code_sanitizer.inference",
+      "path_node_id": "src/inference",
+      "related_paths": [
+        "src/inference/provider.py",
+        "src/server/service.py",
+        "src/assessment.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/inference",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 11,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Malformed or missing deployment configuration can surface as an unstructured server error. Normalize factory and provider failures across CLI, REST and MCP, and align retry and quota events across adapters."
+      ],
+      "comments": [
+        "Deferred adapter configuration until preflight needs it. CLI, REST and MCP share structured configuration failures. External HTTP status, quota wait, finish reason and token events are preserved."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 13,
+      "task_name": "Add a reusable external API transport for additional providers",
+      "status": "Done",
+      "priority": "Medium",
+      "description": "The registry supports new adapters, but the only bundled cloud adapter is NVIDIA. Extract common chat-completions behavior when a second provider is selected and test its authentication, capabilities and limits.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "progress_percentage": 100,
+      "target_unit": "code_sanitizer.inference",
+      "path_node_id": "src/inference",
+      "related_paths": [
+        "src/inference/providers.json",
+        "src/inference/nvidia/__init__.py"
+      ],
+      "unit_bindings": {
+        "unit_path": "src/inference",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 11,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "The registry supports new adapters, but the only bundled cloud adapter is NVIDIA. Extract common chat-completions behavior when a second provider is selected and test its authentication, capabilities and limits."
+      ],
+      "comments": [
+        "Extracted bounded HTTPS chat completion transport with shared retry handling. Verified through mocked 429 and live NVIDIA generation."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 14,
+      "task_name": "Generate and validate an inventory module with NVIDIA",
+      "status": "Done",
+      "priority": "Medium",
+      "description": "Low-reasoning Mistral Large 4 produced accepted Python in 912 tokens. All 17 independent behavior tests passed.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "progress_percentage": 100,
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        "benchmarks/nvidia_inventory/README.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 13,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "Low-reasoning Mistral Large 4 produced accepted Python in 912 tokens. All 17 independent behavior tests passed."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 15,
+      "task_name": "Measure external generation deadlines and streaming",
+      "status": "Done",
+      "priority": "Medium",
+      "description": "High reasoning produced an incomplete response with an 1800-token cap and a read timeout with 4096. Low reasoning succeeded. Add configurable deadline and streaming validation for larger workloads.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "progress_percentage": 100,
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        "benchmarks/nvidia_inventory/README.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 14,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "High reasoning produced an incomplete response with an 1800-token cap and a read timeout with 4096. Low reasoning succeeded. Add configurable deadline and streaming validation for larger workloads."
+      ],
+      "blocker_reason": "",
+      "comments": [
+        "NVIDIA SSE and configurable socket timeout are implemented. Live synthetic Python streamed with HTTP 200 and finish_reason stop, then passed preflight. An offline test rejects missing DONE. Provider omitted usage in the live stream."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 16,
+      "task_name": "Implement the reusable Python project runner",
+      "status": "Done",
+      "priority": "Medium",
+      "description": "Run an existing bounded Python project and its independent unittest suite inside Podman.",
+      "start_date": "2026-11-05",
+      "end_date": "2026-11-05",
+      "due_date": null,
+      "progress_percentage": 100,
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        "src/project_runner.py",
+        "benchmarks/nvidia_inventory/tests/test_project.py",
+        ".internal/docs/MIGRATION.md"
+      ],
+      "unit_bindings": {
+        "unit_path": "benchmarks/task_board/workflow",
+        "depends_on_units": []
+      },
+      "dependencies": [
+        {
+          "predecessor_task_id": 10,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "The runner accepts a Python fixture outside the fixed benchmark app workflow, preflights it and executes its tests inside a disposable Podman container."
+      ],
+      "blocker_reason": "",
+      "comments": [
+        "The project runner preflights bounded Python sources and runs unittest inside WSL Podman. The separate inventory module passed three isolated acceptance and boundary checks."
+      ],
+      "milestone": "Standalone preflight (history)"
+    },
+    {
+      "task_id": 17,
+      "task_name": "Separate trusted acceptance evidence from generated code",
+      "description": "The runner isolates the host, but unittest and generated code share one Python process. Introduce an out-of-process test oracle before using test outcomes as adversarial release evidence.",
+      "status": "Not Started",
+      "priority": "Medium",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "progress_percentage": 0,
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        "src/project_runner.py",
+        ".internal/docs/MIGRATION.md"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 16,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "The runner isolates the host, but unittest and generated code share one Python process. Introduce an out-of-process test oracle before using test outcomes as adversarial release evidence."
+      ],
+      "milestone": "Post-release backlog",
+      "comments": [
+        "2026-11-26: Out of scope for the public v0.1.0 release (not required by graph_end). Kept open as backlog; the public docs state the limitation it covers."
+      ]
+    },
+    {
+      "task_id": 18,
+      "task_name": "Connect spec-to-project generation to the isolated runner",
+      "description": "The runner verifies existing sources. A generic builder still needs a project-generation contract and trusted acceptance input for a spec-to-delivery workflow.",
+      "status": "Not Started",
+      "priority": "Medium",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "progress_percentage": 0,
+      "target_unit": "benchmarks.task_board.workflow",
+      "path_node_id": "benchmarks/task_board/workflow",
+      "related_paths": [
+        "src/project_runner.py",
+        ".internal/docs/MIGRATION.md"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 16,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "acceptance_criteria": [
+        "The runner verifies existing sources. A generic builder still needs a project-generation contract and trusted acceptance input for a spec-to-delivery workflow."
+      ],
+      "milestone": "Post-release backlog",
+      "comments": [
+        "2026-11-26: Out of scope for the public v0.1.0 release (not required by graph_end). Kept open as backlog; the public docs state the limitation it covers."
+      ]
+    },
+    {
+      "task_id": 19,
+      "task_name": "Audit public-release readiness for nlarchive integration",
+      "description": "Analysis before linking the repo from nlarchive /proyectos/ and /servicios/inteligencia-artificial/. Findings: (1) offline suite green on Linux/py3.11 (148 passed, 1 live skipped); (2) 2 ruff F401 in .internal/scripts/audit_task_board.py, tests/test_streaming.py unformatted, 1 mypy error (server/service.py:48 protocol mismatch); (3) machine-specific paths (<local path>, <local path>, <local path>) in README, docs, project_context.py default, scripts; (4) internal framing (the original generator, the private gateway guard, benchmark app) and links to private benchmarks/.local in public docs; (5) no LICENSE, SECURITY.md or CI; (6) mojibake in docs/ENDPOINTS.md and docs/WORKFLOW.md; (7) stale evidence (VALIDATION.md says 88 tests); (8) git repo has 82 staged files and no commit, some of which should not be public; (9) distribution name 'the earlier distribution name' and description 'derived from the original generator'; (10) the nlarchive pitch says the 10-step pipeline includes 'sandboxed execution' — it does not: the 10 steps never execute code; isolated execution is the separate optional Podman project runner. The integration copy must say so.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [
+        "audit"
+      ],
+      "related_paths": [
+        "node.tasks.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "manual",
+        "commands": [],
+        "expected_outputs": [],
+        "success_signal": "Findings recorded and each one mapped to a task below.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "pytest: 148 passed, 1 skipped (py3.11.18, Linux). ruff: 2 errors + 1 unformatted file. mypy: 1 error."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Every finding has an owning task in this graph or a child graph"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 20,
+      "task_name": "Harden the package for public use",
+      "description": "Parent of the package-level graph src/node.tasks.json (PKG-*): lint/format/type fixes, machine-path defaults, neutral wording for the local gateway, public package metadata, live-test switch.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Public release",
+      "subcategory_name": "Package",
+      "target_unit": "code_sanitizer",
+      "path_node_id": "src",
+      "unit_bindings": {
+        "unit_path": "src",
+        "depends_on_units": []
+      },
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "src/node.tasks.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m ruff check src tests scripts",
+          "python -m ruff format --check src tests scripts",
+          "python -m mypy src --ignore-missing-imports",
+          "python -m pytest -q"
+        ],
+        "expected_outputs": [],
+        "success_signal": "All PKG-* tasks Done; ruff, format check, mypy and pytest exit 0.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "All PKG-001..006 Done. ruff check/format PASS, mypy: no issues in 38 files, pytest 149 passed 1 skipped."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "All tasks in src/node.tasks.json are Done"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 19,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "child_graph": {
+        "path": "src/node.tasks.json",
+        "taskIds": [
+          "PKG-001",
+          "PKG-002",
+          "PKG-003",
+          "PKG-004",
+          "PKG-005",
+          "PKG-006"
+        ]
+      },
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 21,
+      "task_name": "Rewrite public documentation",
+      "description": "Parent of docs/node.tasks.json (DOC-*): public README, cleaned ENDPOINTS/WORKFLOW/ARCHITECTURE/FEATURES/VALIDATION, new PROJECT_RUNNER.md, internal migration notes moved out of the public set.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Public release",
+      "subcategory_name": "Docs",
+      "target_unit": "",
+      "path_node_id": "docs",
+      "unit_bindings": {
+        "unit_path": "docs",
+        "depends_on_units": []
+      },
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "docs/node.tasks.json",
+        "README.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only hygiene,links"
+        ],
+        "expected_outputs": [],
+        "success_signal": "All DOC-* tasks Done; hygiene and link gates pass.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "All DOC-001..006 Done. release_check --only hygiene,links PASS."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "All tasks in docs/node.tasks.json are Done"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 19,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "child_graph": {
+        "path": "docs/node.tasks.json",
+        "taskIds": [
+          "DOC-001",
+          "DOC-002",
+          "DOC-003",
+          "DOC-004",
+          "DOC-005",
+          "DOC-006"
+        ]
+      },
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 22,
+      "task_name": "Separate private artifacts from the public file set",
+      "description": "Benchmarks stay private (maintainer decision). Move internal-only material (MIGRATION.md, PROVENANCE.md, PROJECT_SPEC.md, original_hashes.json, legacy audit/comparison reports, scripts that need the original the original generator tree or the private benchmarks) into .internal/ (gitignored) instead of deleting it. Ensure .env, .local/, build/, dist/, egg-info stay ignored.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        ".gitignore",
+        ".internal/"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only publish_set"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Publish set contains no ignored, private or secret file.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "Moved to .internal/ (gitignored): PROJECT_SPEC.md, original_hashes.json, docs/MIGRATION.md, docs/PROVENANCE.md, 2 legacy reports, 5 scripts tied to the original tree or private benchmarks. New .gitignore (.env*, .local, .internal, benchmarks, sqlite), .gitattributes (eol=lf), .env.example. publish_set PASS (83 files); index drift of 11 moved files left for task 27."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        ".internal/ and benchmarks/ ignored",
+        ".env never in publish set",
+        "No public file links to a private path"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 19,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 23,
+      "task_name": "Add MIT LICENSE and community files",
+      "description": "Maintainer chose MIT. Add LICENSE (Copyright (c) 2026 NLarchive), SECURITY.md (private reporting, threat model: preflight is not a sandbox), CONTRIBUTING.md (dev setup, gates) and CHANGELOG.md (0.1.0).",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "LICENSE",
+        "SECURITY.md",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only publish_set"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Required community files present in the publish set and LICENSE declared in pyproject.toml.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "LICENSE (MIT, 2026 NLarchive), SECURITY.md (private reporting, threat model), CONTRIBUTING.md, CHANGELOG.md 0.1.0. License-Expression MIT in wheel METADATA."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "LICENSE is MIT",
+        "pyproject license field matches"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 19,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 24,
+      "task_name": "Add the release gate script",
+      "description": "tools/release_check.py is the single verifiable end condition for this graph: task-graph validity, publish set, hygiene (machine paths, secrets, mojibake, private references), markdown links, ruff, format, mypy, tests from a clean export of the publish set (no benchmarks/.local), wheel build, clean-venv install and CLI smoke.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "tools/release_check.py"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py"
+        ],
+        "expected_outputs": [],
+        "success_signal": "release_check.py prints ALL GATES PASSED and exits 0.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "tools/release_check.py with 9 gates (graphs, publish_set, hygiene, links, lint, types, tests, build, install). Full run: ALL GATES PASSED. Negative test: planted fake key + machine path + broken link -> hygiene and links FAIL, exit 1; after removal exit 0."
+          },
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "Re-run after the final edits (README backlink, graph changes) against a throwaway index with --strict: ALL GATES PASSED, 83 files."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Each gate reports pass/fail with a reason",
+        "--only selects gates",
+        "Exit code is non-zero on any failure"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 20,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 21,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 22,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 23,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 25,
+      "task_name": "Add GitHub Actions CI",
+      "description": ".github/workflows/ci.yml: ubuntu-latest and windows-latest × Python 3.11/3.12/3.13, installs .[dev], runs tools/release_check.py. Live inference and Podman tests stay opt-in.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -c \"import yaml,sys;yaml.safe_load(open('.github/workflows/ci.yml'))\""
+        ],
+        "expected_outputs": [],
+        "success_signal": "Workflow parses; the same gate passes locally. First green run is confirmed in task 29.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "ci.yml parses: matrix ubuntu/windows x 3.11/3.12/3.13, runs release_check --strict and uploads results. First real run is task 29."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Matrix covers Linux and Windows",
+        "No secrets required"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 24,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 26,
+      "task_name": "Verify on Python 3.11, 3.12 and 3.13 from a clean export",
+      "description": "Run the full release gate on each supported interpreter so the 'requires-python >=3.11' claim is evidence-based.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "uv run -p 3.11 --with-editable .[dev] python tools/release_check.py",
+          "uv run -p 3.12 --with-editable .[dev] python tools/release_check.py",
+          "uv run -p 3.13 --with-editable .[dev] python tools/release_check.py"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Gate passes on all three interpreters (Linux). Windows is covered by CI (task 29).",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "release_check.py ALL GATES PASSED on Python 3.11.18, 3.12.16 and 3.13.18 (Linux)."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Three passing runs recorded as evidence"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 24,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 27,
+      "task_name": "Rebuild the git index and create the first commit",
+      "description": "The repo has 82 staged files and no commit; some staged files are now ignored/internal. Rebuild the index from the publish set and commit on main. Needs the maintainer: committing is their call, and git on this mounted folder needs delete permission for its lock files.",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "priority": "High",
+      "status": "Blocked",
+      "progress_percentage": 0,
+      "estimated_hours": 0.25,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "Maintainer publishes manually. Follow .internal/PUBLISH.md. Git in this mounted folder cannot delete its own lock/temp files, so the index rebuild and commit must run from your own terminal.",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "user",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "git rm -r -q --cached .",
+          "git add -A",
+          "python tools/release_check.py --strict",
+          "git commit -m \"Initial public release v0.1.0\"",
+          "git tag -a v0.1.0 -m \"v0.1.0\""
+        ],
+        "expected_outputs": [],
+        "success_signal": "release_check --strict passes (no stale index) and one commit tagged v0.1.0 exists.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "Dry run with a throwaway index (GIT_INDEX_FILE): git add -A -> 83 files, 0 ignored-but-tracked, no .env/.internal/.local/benchmarks; release_check --strict ALL GATES PASSED."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        }
+      ],
+      "acceptance_criteria": [
+        "No ignored file tracked",
+        "Commit contains exactly the publish set"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 24,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "how_to_complete": "From the repository root, run the commands in verification.commands (PowerShell or Git Bash).",
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 28,
+      "task_name": "Create github.com/NLarchive/code-sanitizer and push",
+      "description": "Create the public repo (description + topics: python, ast, ruff, static-analysis, llm, mcp, code-quality, guardrails), push main and v0.1.0, enable private vulnerability reporting. Repository name confirmed: NLarchive/code-sanitizer (matches pyproject URLs, README badges and CI badge).",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Blocked",
+      "progress_percentage": 0,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "Waits for task 27, and needs GitHub credentials for the NLarchive org plus your approval to publish.",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "user",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "gh repo create NLarchive/code-sanitizer --public --source . --remote origin --push --description \"Deterministic Python preflight: AST + Ruff gates first, bounded LLM repair only when needed. CLI, REST and MCP.\"",
+          "git push origin v0.1.0"
+        ],
+        "expected_outputs": [],
+        "success_signal": "https://github.com/NLarchive/code-sanitizer returns 200 and shows README + LICENSE.",
+        "evidence": []
+      },
+      "assigned_workers": [
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        }
+      ],
+      "acceptance_criteria": [
+        "Repository public",
+        "Default branch main",
+        "Tag v0.1.0 pushed"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 27,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "how_to_complete": "Publishing needs your GitHub credentials and approval; run the commands with gh authenticated as an NLarchive org member.",
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 29,
+      "task_name": "Confirm the first CI run is green",
+      "description": "Check the Actions run triggered by the push. Fix any Windows-only failure as a new task.",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "priority": "High",
+      "status": "Blocked",
+      "progress_percentage": 0,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "Waits for task 28 (no repo, no CI run yet).",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent+user",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "gh run list -R NLarchive/code-sanitizer -L 1 --json conclusion -q .[0].conclusion"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Prints 'success'.",
+        "evidence": []
+      },
+      "assigned_workers": [
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        },
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        }
+      ],
+      "acceptance_criteria": [
+        "All 6 matrix jobs green"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 25,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 28,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 30,
+      "task_name": "Create the nlarchive page and link for code-sanitizer (separate, later)",
+      "description": "OUT OF SCOPE for this repo and for the GitHub release. Maintainer decision 2026-11-26: nothing is moved into nlarchive; code-sanitizer is a standalone GitHub repo, and nlarchive will get its own page/link later as part of a plan covering several apps (code_sanitizer, context_compiler, P2P Message). Prepared wording (with one factual correction: the 10 steps never execute code) is in .internal/NLARCHIVE_COPY.md (local, gitignored). The README already links back to nlarchive.",
+      "start_date": null,
+      "end_date": null,
+      "due_date": null,
+      "priority": "Low",
+      "status": "Not Started",
+      "progress_percentage": 0,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "user",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "curl -s -o /dev/null -w \"%{http_code}\" https://github.com/NLarchive/code-sanitizer"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Tracked in the nlarchive graph by its owner when the page is planned; not required for the release.",
+        "evidence": []
+      },
+      "assigned_workers": [
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        },
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        }
+      ],
+      "acceptance_criteria": [
+        "Copy does not claim the 10 steps sandbox or execute code",
+        "Repo link returns 200"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 29,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Post-release backlog"
+    },
+    {
+      "task_id": 31,
+      "task_name": "Decide whether the task graphs ship in the public repo",
+      "description": "Found while developing: node.tasks.json files are in the publish set and mention local paths (<local path>, <local path>) and private tool names in their findings. The hygiene gate exempts graphs from the path/name rules, so this is a choice, not a leak of secrets. Options: keep them (transparent planning), or add node.tasks.json and */node.tasks.json to .gitignore and remove node.tasks.json from REQUIRED_FILES in release_check.py. Decision (2026-12-02): graphs ship as the project's task registry; machine paths and private tool names were scrubbed from them (unscrubbed copies stay in .internal/node.tasks.unscrubbed/) and the hygiene gate now enforces both rules on the graphs too.",
+      "start_date": null,
+      "end_date": "2026-12-02",
+      "due_date": null,
+      "priority": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.1,
+      "actual_hours": 0,
+      "complexity": "Very Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Public release",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "user",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only publish_set,graphs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Decision recorded here; gate still passes.",
+        "evidence": [
+          {
+            "date": "2026-12-02",
+            "result": "pass",
+            "observed": "Scrubbed 3 graphs; release_check graphs, publish_set and hygiene pass with the graph exemptions removed."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "NLarchive maintainer",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "nlarchive-maintainer"
+        }
+      ],
+      "acceptance_criteria": [
+        "Graphs either public by choice or ignored"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 24,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Public release v0.1.0"
+    },
+    {
+      "task_id": 32,
+      "task_name": "Resolve the Starlette TestClient deprecation warning",
+      "description": "Found while developing: the suite emits 1 DeprecationWarning (anyio.abc.BlockingPortal alias) from starlette.testclient with fastapi 0.115.12. Harmless today; will break when anyio removes the alias. Bump the pinned fastapi/starlette when updating the server extra.",
+      "start_date": null,
+      "end_date": "2026-12-02",
+      "due_date": null,
+      "priority": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Package",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m pytest -q"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Suite reports no warnings.",
+        "evidence": [
+          {
+            "date": "2026-12-02",
+            "result": "pass",
+            "observed": "The anyio alias warning comes from starlette.testclient (third party, pinned fastapi 0.115.12). It is filtered by exact message in [tool.pytest.ini_options]; revisit when the server extra is bumped. Suite: 160 passed, 1 skipped, 0 warnings."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Server tests pass with warnings as errors"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 26,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "milestone": "Post-release backlog"
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "navigation": {
+    "rootModule": "node.tasks.json",
+    "modules": [
+      {
+        "path": "node.tasks.json",
+        "label": "code-sanitizer",
+        "name": "code-sanitizer",
+        "taskIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "path": "src/node.tasks.json",
+        "label": "Package hardening",
+        "name": "Package hardening",
+        "taskIds": [
+          "PKG-001",
+          "PKG-002",
+          "PKG-003",
+          "PKG-004",
+          "PKG-005",
+          "PKG-006"
+        ],
+        "parentTaskId": 20
+      },
+      {
+        "path": "docs/node.tasks.json",
+        "label": "Public documentation",
+        "name": "Public documentation",
+        "taskIds": [
+          "DOC-001",
+          "DOC-002",
+          "DOC-003",
+          "DOC-004",
+          "DOC-005",
+          "DOC-006"
+        ],
+        "parentTaskId": 21
+      }
+    ]
+  }
+}

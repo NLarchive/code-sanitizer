@@ -1,0 +1,688 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "Documentation for the public release (child of root task 21).",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ],
+    "owner_type": [
+      "agent",
+      "user",
+      "agent+user"
+    ]
+  },
+  "project": {
+    "name": "code-sanitizer · public documentation",
+    "description": "Documentation for the public release (child of root task 21).",
+    "start_date": "2026-11-26",
+    "end_date": "2026-11-26",
+    "status": "Completed",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "project_manager": {
+      "name": "NLarchive maintainer",
+      "email": ""
+    },
+    "graph_end": {
+      "mode": "handoff",
+      "summary": "Public docs are accurate, portable and contain no private references; every relative link resolves.",
+      "verification_command": "python tools/release_check.py --only hygiene,links",
+      "success_signal": "All tasks Done and the verification command exits 0; then root task 21 is set Done.",
+      "owner": "Claude (agent)"
+    },
+    "closure": {
+      "actual_end_date": "2026-11-26",
+      "delivered_on_time": null,
+      "delivered_on_budget": null,
+      "lessons_learned": [
+        "Verify docs against a clean export, not the working tree: local-only folders hide missing files."
+      ],
+      "sign_off_by": null,
+      "sign_off_date": null
+    }
+  },
+  "workers": [
+    {
+      "name": "NLarchive maintainer",
+      "email": "",
+      "role": "Project Manager",
+      "worker_id": "nlarchive-maintainer",
+      "skills": [
+        "Product decisions",
+        "GitHub publishing",
+        "Hostinger deploy"
+      ],
+      "timezone": "America/Santiago"
+    },
+    {
+      "name": "Claude (agent)",
+      "email": "",
+      "role": "Developer",
+      "worker_id": "claude-agent",
+      "skills": [
+        "Python",
+        "Testing",
+        "Documentation"
+      ],
+      "timezone": "UTC"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "DOC-001",
+      "task_name": "Write the public README",
+      "description": "English README for GitHub: what it does, why deterministic-first, install, CLI (exit codes), library, REST, MCP, repair providers (local gateway / NVIDIA), what acceptance does and does not mean, optional project runner, docs index, license. No machine paths, no private benchmarks.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1.5,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "README.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only hygiene,links"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Hygiene and link gates pass for README.md.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "New English README: purpose, deterministic-first rationale, 'what acceptance means' (10 steps never execute code; not a sandbox), install, CLI exit codes, library, REST/MCP, providers, docs index, provenance, MIT. Library example and CLI exit codes verified by the install gate in a clean venv."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Quickstart works from a clean clone (verified by the clean-export gate)",
+        "States clearly that the 10 steps never execute code"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 21
+      }
+    },
+    {
+      "task_id": "DOC-002",
+      "task_name": "Clean ENDPOINTS.md",
+      "description": "Remove D:\\ paths, fix the double-encoded en dash in the repair row (UTF-8 read as cp1252), generic gateway wording, remove benchmark app/benchmark sections, cross-platform shell examples.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.75,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "docs/ENDPOINTS.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only hygiene,links"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Gates pass.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "ENDPOINTS.md rewritten: bash + PowerShell, no machine paths, no private names, encoding fixed, benchmark app/website sections removed, provider sections (local/NVIDIA/custom) kept with all limits. hygiene+links PASS."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 21
+      }
+    },
+    {
+      "task_id": "DOC-003",
+      "task_name": "Clean WORKFLOW.md, ARCHITECTURE.md and FEATURES.md",
+      "description": "Fix the double-encoded arrow in WORKFLOW.md (UTF-8 read as cp1252), remove benchmark app / the original generator comparison references, point to PROJECT_RUNNER.md.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "docs/WORKFLOW.md",
+        "docs/ARCHITECTURE.md",
+        "docs/FEATURES.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only hygiene,links"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Gates pass.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "WORKFLOW.md arrow fixed and benchmark app paragraph replaced by a pointer to PROJECT_RUNNER.md; ARCHITECTURE.md module list updated (inference registry, NVIDIA, project_runner), original-comparison line removed; FEATURES.md benchmark app paragraph replaced. hygiene+links PASS."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 21
+      }
+    },
+    {
+      "task_id": "DOC-004",
+      "task_name": "Refresh VALIDATION.md with current evidence",
+      "description": "It reports 88 tests (now 148+) and the original-tool comparison. Replace with current gate results; keep dated live-repair evidence; regenerate docs/evidence/offline_tests.xml.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "docs/VALIDATION.md",
+        "docs/evidence/"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python -m pytest -q",
+          "python tools/release_check.py --only hygiene"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Counts in VALIDATION.md match the junit report.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "VALIDATION.md: current gate table, 149 passed/1 skipped from a clean export, dated live evidence (2026-09-29 local gateway 6/6, endpoints; 2026-11-05 NVIDIA, 48-worker quota). docs/evidence/offline_tests.xml regenerated (150 tests, 0 failures) with local paths stripped; docs/evidence/release_check.json added."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 21
+      }
+    },
+    {
+      "task_id": "DOC-005",
+      "task_name": "Document the isolated project runner",
+      "description": "New docs/PROJECT_RUNNER.md from the public part of MIGRATION.md: rootless Podman, no network, no mounts, limits, verified checks, and the open limitation (tests share the process with generated code, root task 17).",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        "docs/PROJECT_RUNNER.md",
+        "src/project_runner.py"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only hygiene,links"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Gates pass.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "docs/PROJECT_RUNNER.md: input contract, exact Podman flags from project_runner.py (network none, read-only, uid 65534, cap-drop ALL, 128m, 16 pids, 1 cpu, 1-60 s), verified checks, and the shared-process limitation (root task 17)."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 21
+      }
+    },
+    {
+      "task_id": "DOC-006",
+      "task_name": "Move internal history out of the public docs",
+      "description": "MIGRATION.md and PROVENANCE.md describe the private the original generator tree; move to .internal/docs/. README keeps a two-line provenance note.",
+      "start_date": "2026-11-26",
+      "end_date": "2026-11-26",
+      "due_date": null,
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.25,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Public release",
+      "reviewer": {
+        "name": "NLarchive maintainer",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "",
+      "unit_bindings": null,
+      "owner_type": "agent",
+      "tags": [],
+      "related_paths": [
+        ".internal/docs/MIGRATION.md",
+        ".internal/docs/PROVENANCE.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "python>=3.11",
+          "git"
+        ]
+      },
+      "verification": {
+        "strategy": "command",
+        "commands": [
+          "python tools/release_check.py --only publish_set,links"
+        ],
+        "expected_outputs": [],
+        "success_signal": "No public link points to a moved file.",
+        "evidence": [
+          {
+            "date": "2026-11-26",
+            "result": "pass",
+            "observed": "MIGRATION.md and PROVENANCE.md moved to .internal/docs/ (gitignored, kept locally). README has a two-line provenance note. links gate: 23 relative links, 0 broken."
+          }
+        ]
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agent)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "external_parent": {
+        "path": "../node.tasks.json",
+        "taskId": 21
+      }
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "navigation": {
+    "rootModule": "node.tasks.json",
+    "modules": [
+      {
+        "path": "node.tasks.json",
+        "label": "code-sanitizer · public documentation",
+        "name": "code-sanitizer · public documentation",
+        "taskIds": [
+          "DOC-001",
+          "DOC-002",
+          "DOC-003",
+          "DOC-004",
+          "DOC-005",
+          "DOC-006"
+        ]
+      }
+    ],
+    "parent": {
+      "path": "../node.tasks.json",
+      "taskIds": [
+        21
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "architecture": "Layered Python package with injected inference adapter (AGENT.md atomic-unit topology, Python profile)",
+  "package": "code_sanitizer",
+  "package_root": "src",
+  "dependency_rules": {
+    "core": [],
+    "infrastructure/tools": ["core"],
+    "infrastructure/adapters": ["core"],
+    "workflows": ["core", "infrastructure/tools"],
+    "gateway": ["core", "infrastructure/tools", "infrastructure/adapters", "workflows"]
+  },
+  "third_party_allowed_in": ["gateway"],
+  "units": [
+    {
+      "id": "core.schemas",
+      "layer": "core",
+      "path": "src/schemas.py",
+      "description": "Serializable report, diagnostic, options and step contracts.",
+      "tests": ["tests/test_preflight.py", "tests/test_hardening.py"]
+    },
+    {
+      "id": "core.errors",
+      "layer": "core",
+      "path": "src/errors.py",
+      "description": "Shared exception types raised by adapters and classified by assessment.",
+      "tests": ["tests/test_assessment.py", "tests/test_local_client.py"]
+    },
+    {
+      "id": "core.ports",
+      "layer": "core",
+      "path": "src/ports.py",
+      "description": "Generator protocol: the only inference interface workflows depend on.",
+      "tests": ["tests/test_repair.py"]
+    },
+    {
+      "id": "core.assessment",
+      "layer": "core",
+      "path": "src/assessment.py",
+      "description": "Evidence-based failure attribution; never a causal proof.",
+      "tests": ["tests/test_assessment.py"]
+    },
+    {
+      "id": "infrastructure.tools.deterministic-engine",
+      "layer": "infrastructure/tools",
+      "path": "src/deterministic_engine",
+      "description": "Bounded subprocess adapters: AST worker, Ruff, optional mypy and project inventory.",
+      "tests": ["tests/test_preflight.py", "tests/test_hardening.py", "tests/test_project_context.py"]
+    },
+    {
+      "id": "infrastructure.adapters.inference",
+      "layer": "infrastructure/adapters",
+      "path": "src/inference",
+      "description": "Opt-in inference: provider registry, local gateway client, NVIDIA adapter, HTTP transport, rate limits.",
+      "tests": ["tests/test_local_client.py", "tests/test_provider_cards.py", "tests/test_streaming.py"]
+    },
+    {
+      "id": "workflows.preflight",
+      "layer": "workflows",
+      "path": "src/workflow",
+      "description": "Ten explicit, ordered deterministic preflight steps.",
+      "tests": ["tests/test_preflight.py", "tests/test_hardening.py"]
+    },
+    {
+      "id": "workflows.repair",
+      "layer": "workflows",
+      "path": "src/repair.py",
+      "description": "Bounded repair loop; inference only when preflight fails and repair is requested.",
+      "tests": ["tests/test_repair.py", "tests/test_hardening.py"]
+    },
+    {
+      "id": "workflows.project-graph",
+      "layer": "workflows",
+      "path": "src/project_graph.py",
+      "description": "Deterministic project contract gates; never imports or executes submitted code.",
+      "tests": ["tests/test_project_graph.py"]
+    },
+    {
+      "id": "gateway.cli",
+      "layer": "gateway",
+      "path": "src/cli.py",
+      "description": "JSON command-line transport and composition point for explicit repair.",
+      "tests": ["tests/test_preflight.py", "tests/test_hardening.py"]
+    },
+    {
+      "id": "gateway.server",
+      "layer": "gateway",
+      "path": "src/server",
+      "description": "Authenticated loopback REST adapter and MCP stdio server over one shared service (composition root).",
+      "tests": ["tests/test_server.py", "tests/test_streaming.py", "tests/test_project_graph.py"]
+    },
+    {
+      "id": "gateway.project-runner",
+      "layer": "gateway",
+      "path": "src/project_runner.py",
+      "description": "Optional Podman runner for a small project's unittest suite.",
+      "tests": ["tests/test_project_runner.py"]
+    },
+    {
+      "id": "gateway.facade",
+      "layer": "gateway",
+      "path": "src/__init__.py",
+      "extra_paths": ["src/__main__.py"],
+      "description": "Public import surface (sanitize) and python -m entry point.",
+      "tests": ["tests/test_preflight.py"]
+    }
+  ]
+}

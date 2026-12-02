@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "task.flatten-layout",
+      "unit": "global.architecture",
+      "dependsOn": [],
+      "verify": "python -m pytest -q tests/architecture",
+      "status": "done"
+    },
+    {
+      "id": "task.registry-valid",
+      "unit": "global.architecture",
+      "dependsOn": [
+        "task.flatten-layout"
+      ],
+      "verify": "python tools/validate_registry.py",
+      "status": "done"
+    },
+    {
+      "id": "task.units-green",
+      "unit": "global.architecture",
+      "dependsOn": [
+        "task.registry-valid"
+      ],
+      "verify": "python tools/smoke_units.py",
+      "status": "done"
+    },
+    {
+      "id": "task.release-gate",
+      "unit": "global.architecture",
+      "dependsOn": [
+        "task.units-green"
+      ],
+      "verify": "python tools/release_check.py --strict",
+      "status": "done"
+    },
+    {
+      "id": "task.testclient-warning",
+      "unit": "gateway.server",
+      "dependsOn": [
+        "task.release-gate"
+      ],
+      "verify": "python -m pytest -q tests/test_server.py",
+      "status": "done"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "model": "mistralai/mistral-large-4-1t-a52b",
+  "max_tokens": 4096,
+  "parameters": {
+    "temperature": 0.5,
+    "reasoning_effort": "high"
+  }
+}
